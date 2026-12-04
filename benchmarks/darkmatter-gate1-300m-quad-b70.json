@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "darkmatter-gate1-300m-quad-b70",
+  "evidence": "local-measurement",
+  "workload": "DarkMatter Gate 1 300M-target dense and hybrid training comparison",
+  "hardware": "4 Intel Arc Pro B70 Xe2 cards, 32 GB per GPU, one Threadripper workstation",
+  "protocol": "Each completed 2,290 steps. Aggregate throughput computed from total applied targets and cumulative Model Lab timers; all endpoint checkpoints verified. Same base prepared data artifacts; A4 used routing.",
+  "sources": [
+    "https://github.com/supernovae/intel-arc-training-lab/blob/main/docs/quad-b70-gate1.md",
+    "https://github.com/supernovae/kybern-workshop/tree/main/experiments/darkmatter/ablations"
+  ],
+  "limitations": [
+    "Single workstation, bounded comparison, not equal elapsed time.",
+    "Only aggregate counters released; original inputs and exact rerun are not public.",
+    "Cannot isolate individual architecture or routing effects from these variants."
+  ],
+  "metrics": [
+    {
+      "name": "optimizer-updates-time",
+      "config": "A0 dense",
+      "value": 3972.0810778,
+      "unit": "s"
+    },
+    {
+      "name": "recorded-wall-time",
+      "config": "A0 dense",
+      "value": 4083.2724631,
+      "unit": "s"
+    },
+    {
+      "name": "applied-targets",
+      "config": "A0 dense",
+      "value": 300154880,
+      "unit": "tokens"
+    },
+    {
+      "name": "update-throughput",
+      "config": "A0 dense",
+      "value": 75566,
+      "unit": "tok/s"
+    },
+    {
+      "name": "wall-throughput",
+      "config": "A0 dense",
+      "value": 73508,
+      "unit": "tok/s"
+    },
+    {
+      "name": "final-validation-loss",
+      "config": "A0 dense",
+      "value": 5.6336447299,
+      "unit": "nats"
+    },
+    {
+      "name": "optimizer-updates-time",
+      "config": "A2 hybrid fast weights",
+      "value": 6999.4798409,
+      "unit": "s"
+    },
+    {
+      "name": "recorded-wall-time",
+      "config": "A2 hybrid fast weights",
+      "value": 7581.390162,
+      "unit": "s"
+    },
+    {
+      "name": "applied-targets",
+      "config": "A2 hybrid fast weights",
+      "value": 300154880,
+      "unit": "tokens"
+    },
+    {
+      "name": "update-throughput",
+      "config": "A2 hybrid fast weights",
+      "value": 42882,
+      "unit": "tok/s"
+    },
+    {
+      "name": "wall-throughput",
+      "config": "A2 hybrid fast weights",
+      "value": 39591,
+      "unit": "tok/s"
+    },
+    {
+      "name": "final-validation-loss",
+      "config": "A2 hybrid fast weights",
+      "value": 5.3976661563,
+      "unit": "nats"
+    },
+    {
+      "name": "optimizer-updates-time",
+      "config": "A4 DarkMatter full",
+      "value": 7004.118136,
+      "unit": "s"
+    },
+    {
+      "name": "recorded-wall-time",
+      "config": "A4 DarkMatter full",
+      "value": 7831.4029752,
+      "unit": "s"
+    },
+    {
+      "name": "applied-targets",
+      "config": "A4 DarkMatter full",
+      "value": 300154880,
+      "unit": "tokens"
+    },
+    {
+      "name": "update-throughput",
+      "config": "A4 DarkMatter full",
+      "value": 42854,
+      "unit": "tok/s"
+    },
+    {
+      "name": "wall-throughput",
+      "config": "A4 DarkMatter full",
+      "value": 38327,
+      "unit": "tok/s"
+    },
+    {
+      "name": "final-validation-loss",
+      "config": "A4 DarkMatter full",
+      "value": 4.8496928066,
+      "unit": "nats"
+    }
+  ]
+}

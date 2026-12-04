@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "devmind-xpu-projection-loss",
+  "evidence": "source-backed",
+  "workload": "DevMind 341,885,952-parameter decoder XPU output projection and loss",
+  "hardware": "1 Intel Arc Pro B70 and Threadripper PRO 9965WX",
+  "protocol": "Source issue records short copied-checkpoint controls at sequence length 2048, BF16 autocast, 131,072 supervised targets/update. Head/loss comparison retains precision, data order, effective batch, optimizer and schedule.",
+  "sources": [
+    "https://github.com/intel/torch-xpu-ops/issues/6019"
+  ],
+  "limitations": [
+    "Originally measured using private inputs; not a self-contained public reproducer.",
+    "Numbers for the 16-update comparison only. Do not mix with optimizer-only rates from the later native implementation."
+  ],
+  "metrics": [
+    {
+      "name": "end-to-end-training",
+      "config": "compiled-block control A",
+      "value": 21730,
+      "unit": "tok/s"
+    },
+    {
+      "name": "end-to-end-training",
+      "config": "compiled-block control B",
+      "value": 21848,
+      "unit": "tok/s"
+    },
+    {
+      "name": "end-to-end-training",
+      "config": "compiled projection/loss candidate",
+      "value": 22619,
+      "unit": "tok/s"
+    }
+  ]
+}

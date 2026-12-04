@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "tinystories-59m-b70-scaling",
+  "evidence": "source-backed",
+  "workload": "TinyStories 58.9M language model training",
+  "hardware": "Intel Arc Pro B70 Xe2, 1/2 GPUs; each 32 GB",
+  "protocol": "Kybern published short-context BF16 (context 512) 1-vs-2 XPU throughput comparison with same update workload.",
+  "sources": [
+    "https://kybern.dev/models/tinystories-training/"
+  ],
+  "limitations": [
+    "Throughput is reported for this model and workload, not a prediction for a larger model or four cards.",
+    "These throughput samples are distinct from the full-run wall clock."
+  ],
+  "metrics": [
+    {
+      "name": "training-throughput",
+      "config": "1 GPU",
+      "value": 195000,
+      "unit": "tok/s"
+    },
+    {
+      "name": "training-throughput",
+      "config": "2 GPUs",
+      "value": 278600,
+      "unit": "tok/s"
+    },
+    {
+      "name": "full-run-validation-loss",
+      "config": "2 GPU BF16",
+      "value": 1.329,
+      "unit": "nats"
+    }
+  ]
+}

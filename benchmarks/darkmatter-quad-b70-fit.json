@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "darkmatter-quad-b70-fit",
+  "evidence": "source-backed",
+  "workload": "DarkMatter 60.35B hybrid hardware-fit dry run",
+  "hardware": "4 Intel Arc Pro B70, 32 GB per GPU; Threadripper PRO 9965WX",
+  "protocol": "Workshop #145 verified ZeRO-2, FFN-only recompute and compiled FlexAttention at accumulation 128 for 26 layers including 6 PKM layers plus tiered Engram.",
+  "sources": [
+    "https://github.com/supernovae/kybern-workshop/pull/145",
+    "https://github.com/supernovae/model-lab/pull/803"
+  ],
+  "limitations": [
+    "A design capacity measurement, not a trained 60B dense model or a completed pretraining run.",
+    "Peak memory is per device; do not combine separate VRAM pools."
+  ],
+  "metrics": [
+    {
+      "name": "steady-training",
+      "config": "4 GPU ZeRO-2 dry run",
+      "value": 11440,
+      "unit": "tok/s"
+    },
+    {
+      "name": "peak-allocated",
+      "config": "per B70",
+      "value": 21.97,
+      "unit": "GiB"
+    },
+    {
+      "name": "peak-reserved",
+      "config": "per B70",
+      "value": 28.18,
+      "unit": "GiB"
+    }
+  ]
+}
