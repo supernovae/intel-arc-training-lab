@@ -8,6 +8,8 @@ Maintained by [Byron Miller](https://github.com/supernovae) at [Kybern](https://
 
 | If you want to... | Go to |
 | --- | --- |
+| Tune a training bottleneck and compare a change | [B70 training optimization skill](skills/intel-arc-training/SKILL.md) · [ABBA analyzer](docs/abba.md) |
+| Check BF16, FP8, MXFP8, or INT8 on actual XPU | [B70 precision lab and probe](docs/b70-precision-lab.md) |
 | Verify PyTorch can train on a B70 | [Linux and PyTorch XPU quickstart](docs/quickstart.md) |
 | Reproduce the 58.9M TinyStories run, or compare 1 and 2 cards | [Training benchmarks and methodology](docs/benchmarks.md) |
 | Investigate an XCCL hang, Xe GuC reset, or uneven GPU scaling | [Failure history and upstream tracker](docs/upstream.md) |
