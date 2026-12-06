@@ -31,12 +31,15 @@ Model Lab stack.
 git clone https://github.com/IntelLabs/X-Forge.git x-forge
 cd x-forge
 git checkout --detach c68ead70e6b31cde233f23a96f734afc51953e46
+export UV_INDEX_STRATEGY=first-index
+uv lock   # Initial setup only: this revision does not ship a lockfile.
 uv sync --locked --no-dev --extra intel
 uv run --no-sync x-forge-skill --help
 ```
 
 Use upstream [kernel specs](https://github.com/IntelLabs/X-Forge/blob/c68ead70e6b31cde233f23a96f734afc51953e46/docs/KERNEL.md#inputs)
-for captured shapes, tolerances, and timing weights. Keep a frozen PyTorch
+for captured shapes, tolerances, and timing weights. Save the resolved
+`uv.lock` with the trial evidence; restore it and skip `uv lock` on a replay. Keep a frozen PyTorch
 correctness reference separate from the **warmed compiled** implementation used
 as the performance baseline. If a Python wrapper can't reproduce that baseline
 cost, don't quote its speed ratio as a Model Lab result.
