@@ -78,3 +78,13 @@ hashes, exact baseline, regression checks, raw timings, and the keep/reject
 decision next to the benchmark. These are ordinary evidence files: no new
 Model Lab schema or dependency is required. Never publish credentials, private
 corpus samples, or raw logs containing them.
+
+## First B70 tool check
+
+On one Arc Pro B70 with Torch 2.15.0+xpu and Triton XPU 3.9.0, the pinned
+`x-forge-skill analyze` and built-in `benchmark` paths ran without an external
+agent or credentials. A synthetic 128×128 BF16 matrix multiply checked the
+harness: two identical implementations passed exact comparison and were rated
+indistinguishable; adding one to the candidate output failed correctness.
+This verifies installation and the correctness gate, not a kernel or training
+speedup. The first real tuning target still comes from a training trace.
