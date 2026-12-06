@@ -26,6 +26,8 @@ Optimize **applied training targets per elapsed second at the required quality**
 
 Use the [inference lab skill](https://github.com/supernovae/intel-arc-inference-lab/tree/main/skills/intel-arc-inference) for Intel inventory, per-rank traffic/occupancy, and profiling techniques, not its inference throughput or quantized kernel assumptions. For training, count reads **and** writes across forward, backward, optimizer, gradients and synchronization. A faster kernel only matters on the exposed critical path. For example, [Model Lab #870](https://github.com/supernovae/model-lab/issues/870) is a local attention forward/backward experiment, not a whole-update or long-context capability measurement.
 
+For a measured GPU kernel bottleneck, use the optional [X-Forge workflow](../../docs/x-forge.md) for Xe2 tuning. Use the training checks below to decide whether to keep a candidate.
+
 ## 3. Verify the win and preserve the evidence
 
 - Run **stock → candidate → candidate → stock** from the same state and data, with separate process starts. Save all samples, failures, baseline drift and compile/cache state. Never edit a running job. When cold starts matter, reproduce them deliberately instead of silently clearing or reusing caches.
