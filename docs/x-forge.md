@@ -24,8 +24,11 @@ if **5%** of synchronized step wall time is exposed in the op, making it
 This recipe is pinned to [the upstream source revision](https://github.com/IntelLabs/X-Forge/tree/c68ead70e6b31cde233f23a96f734afc51953e46).
 Use a separate directory and environment on the benchmark machine; never install
 over the known-good Model Lab runtime. The Intel extra has its own Torch and
-Triton pins. Record their versions and retest integrated patches in the unchanged
-Model Lab stack.
+Triton pins. In the disposable checkout’s `pyproject.toml`, add
+`explicit = true` to the `pytorch-xpu` and `pytorch-cuda` index entries before
+resolving. This keeps ordinary packages on PyPI while Torch and Triton use their
+named indexes. Save the index change alongside the lock. Record the installed
+versions and retest integrated patches in the unchanged Model Lab stack.
 
 ```sh
 git clone https://github.com/IntelLabs/X-Forge.git x-forge
