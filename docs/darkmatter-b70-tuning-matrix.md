@@ -61,6 +61,12 @@ At the same 40 MiB retained payload cap, the 16 KiB arm reduced sampled device r
 
 [MiniMax MFlashKV](https://github.com/MiniMax-AI/MFlashKV/blob/main/DESIGN.md) is a reference for bounded queue ownership, batched requests, and separate submission/completion, not an Intel XPU dependency. The published transport supports CUDA/Ascend and its SSD target takes exclusive controller ownership. On B70, first test the same pattern with regular files and asynchronous host submission to reusable aligned buffers, against the measured 64 KiB host buffer. Engram address planning is deterministic; training weights and row optimizer state are mutable. Payloads must be versioned or invalidated at the update boundary, and checkpoint publication must still prove durability. Evaluate on the spill path only if it reduces exposed GPU wait end to end; no raw device or extra storage copy is required for that comparison.
 
+## A2 Engram placement screen
+
+The first host-then-device comparison kept 4K A2 geometry, the input stream, 131,072 applied targets/update, and configured sparse Adagrad fixed. Each arm applied 4,194,304 targets and its terminal checkpoint passed file verification. Median of per-step rates over steps 7–32 was **48,552 targets/s** with the tiered host path and **59,763 targets/s** with device lookup (+23.1%); this median differs from the summed-step rate reported for earlier tests. Rank-0 peak reserved in the measured window was 5.43 vs 5.23 GiB. Reverse order is pending; this is not an end-to-end or production throughput result.
+
+**Do not call this numerical placement parity.** Step-zero validation was 11.97245 vs 11.97457 nats, and step 32 was 9.29881 vs 9.31316. The host initializes rows lazily using a deterministic global-row mapping; device initializes from a seeded normal stream. These are different starting weights even at the same run seed. First establish identical logical row and optimizer-state inputs, then compare first lookup/update, restore and bounded warm-trajectory drift with fast kernels enabled. Keep the current default until qualified.
+
 ## Decision gates
 
 1. **Near term:** use the exact full-context candidate as the 4K comparison point, not the older native or dense headline. Hold batch size, data order, initialization, kernel settings, and write/checkpoint cadence fixed. Report both warm and inclusive rates, ordinary vs. post-flush vs. checkpoint steps, and per-card memory headroom. Avoid using a short sample of allocator readings as a capacity guarantee.
