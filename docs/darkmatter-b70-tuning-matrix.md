@@ -49,6 +49,12 @@ Prioritize avoiding repeated aligned reads without changing table values, update
 
 A 12-update follow-up changed only the CPU gather inside each aligned read. The direct-I/O fixture matched reference bytes and call counts, but training did not accelerate: 6,924 → 6,863 warm targets/s (steps 6–12), and 230.48 → 230.19 s inclusive. Both arms applied 1,572,864 targets, ended at validation loss 10.84489, and authenticated the step-12 Engram snapshot. Park standalone vectorization; it does not eliminate disk requests.
 
+### Same-update block buffer
+
+A first matched 12-update pair kept the 0.125 GiB row cache and write path fixed. The candidate retained up to 40 MiB of 64 KiB blocks in host RAM during forward staging only, invalidating cached data on completed writes. Warm throughput improved from **7,012 to 16,207 targets/s** and median prefetch from **15.37 to 4.54 s**. End-to-end wall was 230.74 versus 136.35 s. Both arms completed 1,572,864 targets with the same validation loss and byte-identical authenticated step-12 Engram row payloads.
+
+The sampled NVMe issued about 78% fewer read requests but read about 2.7× as many bytes overall. The larger units cut the request overhead at the cost of overfetch; this is not yet a bandwidth win or a production recommendation. Repeat in reverse order and compare smaller page sizes at the same buffer budget.
+
 ## Decision gates
 
 1. **Near term:** use the exact full-context candidate as the 4K comparison point, not the older native or dense headline. Hold batch size, data order, initialization, kernel settings, and write/checkpoint cadence fixed. Report both warm and inclusive rates, ordinary vs. post-flush vs. checkpoint steps, and per-card memory headroom. Avoid using a short sample of allocator readings as a capacity guarantee.
