@@ -34,7 +34,16 @@ One warm-cache pair, 64 updates per arm, with the full-context Flex path and the
 | 12 steps | 48,029 | 229.14 | 2.896 s | 6 |
 | 24 steps | 49,163 | 221.10 | 2.753 s | 3 |
 
-The 24-step arm improved inclusive throughput by 3.6% and reduced recorded checkpoint time from 14.68 s to 8.20 s. Both ended at validation loss 7.27484 and 5.43 GiB peak reserved in the sampled steps; validation agreement does not establish byte-identical training state. This trims save overhead but doubles the gap between periodic recovery points. It is not a default recommendation pending a reverse-order repeat and checkpoint-path profiling. Both 0.5 GiB arms logged zero forward reads of initialized Engram rows in the measured step window, so these results do not characterize a bank that spills to storage.
+The 24-step arm improved inclusive throughput by 3.6% and reduced recorded checkpoint time from 14.68 s to 8.20 s. Both ended at validation loss 7.27484 and 5.43 GiB peak reserved in the sampled steps; validation agreement does not establish byte-identical training state. This trims save overhead but doubles the gap between periodic recovery points. The reverse order reproduced the direction: 48,454 → 49,007 warm targets/s, 228.19 → 222.06 seconds end to end (+2.8% throughput), and 2.867 → 2.791 seconds warm p95. Recorded checkpoint time fell from 14.66 s to 8.21 s. Treat wider spacing as an operational tradeoff, not a default or a fix for the pause itself. Both 0.5 GiB arms logged zero forward reads of initialized Engram rows in the measured step window, so these results do not characterize a bank that spills to storage.
+
+## Forced cold-cache readout
+
+Compared with the 0.5 GiB, 12-step checkpoint control, a 0.125 GiB cache made the same A2 footprint spill. Both arms applied 8,388,608 targets, authenticated six saved Engram snapshots after step 0, and ended at validation loss 7.27484. The small cache also disables the fully resident write-behind path; this is a capacity stress test, not a read-only A/B or a MaxMem forecast.
+
+- Warm rate fell from 48,029 to 6,920 targets/s; warm step p95 rose from 2.90 to 20.51 s; total run wall rose from 229.14 to 1,235.84 s.
+- Median Engram prefetch grew from 0.041 to 15.55 s/update, while the measured sparse optimizer went from 0.37 to 0.92 s/update. Forward weight and accumulator reads submitted 118.2 GiB in steps 6–64 on the direct-I/O path versus zero in the control. Sampled whole-device reads rose from 4.74 to 153.99 GiB; those counters also include other I/O and are not a per-phase attribution.
+
+Prioritize avoiding repeated aligned reads without changing table values, update visibility, or cache replacement semantics. An I/O backend change is worthwhile only if it reduces measured prefetch time and improves whole-run throughput.
 
 ## Decision gates
 
