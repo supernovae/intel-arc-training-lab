@@ -53,7 +53,9 @@ A 12-update follow-up changed only the CPU gather inside each aligned read. The 
 
 A first matched 12-update pair kept the 0.125 GiB row cache and write path fixed. The candidate retained up to 40 MiB of 64 KiB blocks in host RAM during forward staging only, invalidating cached data on completed writes. Warm throughput improved from **7,012 to 16,207 targets/s** and median prefetch from **15.37 to 4.54 s**. End-to-end wall was 230.74 versus 136.35 s. Both arms completed 1,572,864 targets with the same validation loss and byte-identical authenticated step-12 Engram row payloads.
 
-The sampled NVMe issued about 78% fewer read requests but read about 2.7× as many bytes overall. The larger units cut the request overhead at the cost of overfetch; this is not yet a bandwidth win or a production recommendation. Repeat in reverse order and compare smaller page sizes at the same buffer budget.
+The sampled NVMe issued about 78% fewer read requests but read about 2.7× as many bytes overall. The larger units cut the request overhead at the cost of overfetch; this is not yet a bandwidth win or a production recommendation. The reverse repeat reproduced the gain: 7,016 → 16,056 warm targets/s, 229.42 → 134.12 s inclusive, and 15.14 → 4.65 s median prefetch. The four arm payloads had the same step-12 hash.
+
+At the same 40 MiB retained payload cap, the 16 KiB arm reduced sampled device read bytes from 65.87 to 44.68 GiB, but increased requests from 0.77M to 1.32M. Median prefetch went from 4.76 to 8.21 s, warm throughput from 15,639 to 10,917 targets/s, and inclusive wall from 134.28 to 170.10 s. Both payload hashes matched the earlier pairs. Keep 64 KiB as the stronger **spill-path candidate on this workload**. The better size may differ on a larger bank; requests and bytes are both required in the next scale test. No default or hardware change.
 
 ## Decision gates
 
