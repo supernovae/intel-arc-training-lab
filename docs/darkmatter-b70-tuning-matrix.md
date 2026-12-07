@@ -57,6 +57,10 @@ The sampled NVMe issued about 78% fewer read requests but read about 2.7× as ma
 
 At the same 40 MiB retained payload cap, the 16 KiB arm reduced sampled device read bytes from 65.87 to 44.68 GiB, but increased requests from 0.77M to 1.32M. Median prefetch went from 4.76 to 8.21 s, warm throughput from 15,639 to 10,917 targets/s, and inclusive wall from 134.28 to 170.10 s. Both payload hashes matched the earlier pairs. Keep 64 KiB as the stronger **spill-path candidate on this workload**. The better size may differ on a larger bank; requests and bytes are both required in the next scale test. No default or hardware change.
 
+### Future storage path: prior art
+
+[MiniMax MFlashKV](https://github.com/MiniMax-AI/MFlashKV/blob/main/DESIGN.md) is a reference for bounded queue ownership, batched requests, and separate submission/completion, not an Intel XPU dependency. The published transport supports CUDA/Ascend and its SSD target takes exclusive controller ownership. On B70, first test the same pattern with regular files and asynchronous host submission to reusable aligned buffers, against the measured 64 KiB host buffer. Engram address planning is deterministic; training weights and row optimizer state are mutable. Payloads must be versioned or invalidated at the update boundary, and checkpoint publication must still prove durability. Evaluate on the spill path only if it reduces exposed GPU wait end to end; no raw device or extra storage copy is required for that comparison.
+
 ## Decision gates
 
 1. **Near term:** use the exact full-context candidate as the 4K comparison point, not the older native or dense headline. Hold batch size, data order, initialization, kernel settings, and write/checkpoint cadence fixed. Report both warm and inclusive rates, ordinary vs. post-flush vs. checkpoint steps, and per-card memory headroom. Avoid using a short sample of allocator readings as a capacity guarantee.
