@@ -12,6 +12,10 @@ The hardware-facing record stays here; model declarations, source locks, and sci
 | [DarkMatter A2 boundary pilot](https://github.com/supernovae/kybern-workshop/pull/173), [wider loss](https://github.com/supernovae/kybern-workshop/pull/174), [parent diagnostic](https://github.com/supernovae/kybern-workshop/pull/175) | Two seeds of a 20M-target proximity contrast and checks on the parent | A repeatable comparison rule or a consistently favorable loss direction |
 | [DarkMatter A2 positive controls](https://github.com/supernovae/kybern-workshop/pull/176) | Full-state continuation to 100M, 150M and 200M; tested one grouping intervention at a matched budget | Robust held-out comparison behavior or a reason to scale the same curriculum |
 
+## Current tuning decisions
+
+The [DarkMatter A2 tuning matrix](darkmatter-b70-tuning-matrix.md) records the matched 4K baseline, kept and parked optimizations, and the next checks for longer-context training and serving. Its local canaries are not published benchmark receipts.
+
 ## Interpret workload measures in context
 
 The DarkMatter dry run sizes total parameters including lookup memory, not dense parameters active on every token. Waymark is a different architecture and budget. TinyStories measures a much smaller decoder; none of those rates should be extrapolated directly to another model. See [benchmark definitions](benchmarks.md).
