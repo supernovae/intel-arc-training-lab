@@ -25,6 +25,17 @@ Warm rates use total targets divided by summed step time, not a mean of per-step
 | B70-06 | Can the loop deliver a smaller persistent serving KV cache? | **Design opportunity, not enabled.** A2's four physical blocks across three passes reuse four full-history K/V banks rather than twelve independent banks. The current looped serving path recomputes the live prefix instead of maintaining that persistent cache. Windowing the middle pass does not remove the full banks needed by the outer passes. | Build a persistent shared bank plus bounded local state; verify prefill and incremental logits against recomputation, then measure bytes/sequence and decode rate. |
 | B70-07 | What stalls remain at the actual bank size? | **Open.** Checkpoint-associated tails remained; the bounded A2 runs did not establish cold-read behavior at MaxMem size. More RAM, I/O bypass or collective tuning is not yet justified by this result. | Attribute p95/p99 latency to checkpoint I/O, real cold reads, host/rank skew or device work. Use nonzero extents and device-read counters to verify the cold test. Try pinned compact transfers, bounded lookahead or cache sizing only against the measured bottleneck. |
 
+## Checkpoint cadence screen
+
+One warm-cache pair, 64 updates per arm, with the full-context Flex path and the same 0.5 GiB Engram cache, model, seed, prepared data, and optimizer. The 24-step arm ran first. Checkpoint manifests were verified at every periodic save and at step 64 in both arms.
+
+| Checkpoint interval | Steps 6–64, targets/s | End-to-end seconds | Warm step p95 | Verified saves after step 0 |
+| --- | ---: | ---: | ---: | ---: |
+| 12 steps | 48,029 | 229.14 | 2.896 s | 6 |
+| 24 steps | 49,163 | 221.10 | 2.753 s | 3 |
+
+The 24-step arm improved inclusive throughput by 3.6% and reduced recorded checkpoint time from 14.68 s to 8.20 s. Both ended at validation loss 7.27484 and 5.43 GiB peak reserved in the sampled steps; validation agreement does not establish byte-identical training state. This trims save overhead but doubles the gap between periodic recovery points. It is not a default recommendation pending a reverse-order repeat and checkpoint-path profiling. Both 0.5 GiB arms logged zero forward reads of initialized Engram rows in the measured step window, so these results do not characterize a bank that spills to storage.
+
 ## Decision gates
 
 1. **Near term:** use the exact full-context candidate as the 4K comparison point, not the older native or dense headline. Hold batch size, data order, initialization, kernel settings, and write/checkpoint cadence fixed. Report both warm and inclusive rates, ordinary vs. post-flush vs. checkpoint steps, and per-card memory headroom. Avoid using a short sample of allocator readings as a capacity guarantee.
