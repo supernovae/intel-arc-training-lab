@@ -47,6 +47,8 @@ Compared with the 0.5 GiB, 12-step checkpoint control, a 0.125 GiB cache made th
 
 Prioritize avoiding repeated aligned reads without changing table values, update visibility, or cache replacement semantics. An I/O backend change is worthwhile only if it reduces measured prefetch time and improves whole-run throughput.
 
+A 12-update follow-up changed only the CPU gather inside each aligned read. The direct-I/O fixture matched reference bytes and call counts, but training did not accelerate: 6,924 → 6,863 warm targets/s (steps 6–12), and 230.48 → 230.19 s inclusive. Both arms applied 1,572,864 targets, ended at validation loss 10.84489, and authenticated the step-12 Engram snapshot. Park standalone vectorization; it does not eliminate disk requests.
+
 ## Decision gates
 
 1. **Near term:** use the exact full-context candidate as the 4K comparison point, not the older native or dense headline. Hold batch size, data order, initialization, kernel settings, and write/checkpoint cadence fixed. Report both warm and inclusive rates, ordinary vs. post-flush vs. checkpoint steps, and per-card memory headroom. Avoid using a short sample of allocator readings as a capacity guarantee.
